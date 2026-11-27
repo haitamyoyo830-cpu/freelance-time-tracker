@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance Time Tracker</title>
+  <meta name="description" content="Start and stop a timer, add time by hand, see hours per project, and export your time to CSV. Runs in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="tool-head">
+    <div>
+      <h1>Freelance Time Tracker</h1>
+      <p class="lede">Time your work with one click, fix entries by hand, and see the hours for each project.</p>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button" id="demo-button">Load demo</button>
+      <button type="button" class="button" id="export-button">Export CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="alert">This tool needs JavaScript. Turn it on for this page and reload.</p></noscript>
+    <div id="storage-alert" class="alert" role="alert" hidden></div>
+    <div id="message" class="message" hidden>
+      <p id="message-text" role="status"></p>
+      <button type="button" class="link-button" id="undo-button" hidden>Undo</button>
+    </div>
+
+    <section class="panel timer" aria-labelledby="timer-title">
+      <h2 id="timer-title">Timer</h2>
+      <form id="timer-form" class="timer-form" novalidate autocomplete="off">
+        <div class="field"><label for="t-project">Project</label><input id="t-project" name="project" list="project-list" maxlength="80" placeholder="e.g. Bakery website"><p class="error" data-error="project"></p></div>
+        <div class="field"><label for="t-description">What are you working on? <span class="hint">(optional)</span></label><input id="t-description" name="description" maxlength="300"></div>
+        <div class="timer-controls">
+          <p class="clock" id="clock" aria-live="off">00:00:00</p>
+          <button type="submit" class="button button--primary" id="timer-button">Start timer</button>
+        </div>
+      </form>
+      <p class="hint" id="timer-status" role="status">The timer keeps running if you close the tab.</p>
+      <datalist id="project-list"></datalist>
+    </section>
+
+    <details class="panel manual" id="manual">
+      <summary>Add time manually</summary>
+      <form id="manual-form" novalidate autocomplete="off">
+        <div class="field-grid">
+          <div class="field"><label for="m-project">Project</label><input id="m-project" name="project" list="project-list" maxlength="80"><p class="error" data-error="project"></p></div>
+          <div class="field"><label for="m-description">Description <span class="hint">(optional)</span></label><input id="m-description" name="description" maxlength="300"></div>
+          <div class="field"><label for="m-date">Date</label><input id="m-date" name="date" type="date"></div>
+          <div class="field"><label for="m-start">Start</label><input id="m-start" name="startTime" type="time"><p class="error" data-error="startTime"></p></div>
+          <div class="field"><label for="m-end">End</label><input id="m-end" name="endTime" type="time"><p class="error" data-error="endTime"></p></div>
+        </div>
+        <div class="button-row"><button type="submit" class="button button--primary">Add entry</button></div>
+      </form>
+    </details>
+
+    <section class="stats" aria-label="Totals">
+      <div class="stat"><p class="stat-label">Today</p><p class="stat-value" id="stat-today">0:00</p></div>
+      <div class="stat"><p class="stat-label">This week</p><p class="stat-value" id="stat-week">0:00</p></div>
+      <div class="stat"><p class="stat-label">This month</p><p class="stat-value" id="stat-month">0:00</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="entries-title">
+      <div class="panel-head">
+        <h2 id="entries-title">Time by project</h2>
+        <div class="chips" role="group" aria-label="Show time from" id="ranges">
+          <button type="button" class="chip" data-range="week">This week</button>
+          <button type="button" class="chip" data-range="month">This month</button>
+          <button type="button" class="chip" data-range="all">All time</button>
+        </div>
+      </div>
+      <div id="groups"></div>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </main>
+
+  <footer class="tool-foot">
+    <p>Saved only in this browser, on this device. Use Export CSV to keep a copy or send hours to a client.</p>
+  </footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" method="dialog" novalidate autocomplete="off">
+      <h2 id="edit-title">Edit entry</h2>
+      <div class="field-grid">
+        <div class="field field--wide"><label for="e-project">Project</label><input id="e-project" name="project" list="project-list" maxlength="80"><p class="error" data-error="project"></p></div>
+        <div class="field field--wide"><label for="e-description">Description</label><input id="e-description" name="description" maxlength="300"></div>
+        <div class="field"><label for="e-date">Date</label><input id="e-date" name="date" type="date"></div>
+        <div class="field"><label for="e-start">Start</label><input id="e-start" name="startTime" type="time"><p class="error" data-error="startTime"></p></div>
+        <div class="field"><label for="e-end">End</label><input id="e-end" name="endTime" type="time"><p class="error" data-error="endTime"></p></div>
+      </div>
+      <div class="button-row">
+        <button type="button" class="button" data-close>Cancel</button>
+        <button type="submit" class="button button--primary">Save entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="core.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
